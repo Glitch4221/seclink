@@ -75,7 +75,7 @@ In Supabase **Authentication → URL Configuration**:
 
 ## Chat file attachments
 
-The current build supports pasting screenshots with **Ctrl+V**, choosing multiple files with the **＋** button, and dropping files onto the message area. Images display an inline preview; other attachments appear as links. Files are limited to 20 MB each. Common active-content/executable file extensions are blocked by the browser UI.
+The current build supports pasting screenshots with **Ctrl+V**, choosing multiple files with the **＋** button, and dropping files onto the message area. Images display an inline preview; other attachments appear as links. Files are limited to 20 MB each by default. The account username `xXGooberTheGuy02Xx` has a 200 MB per-file limit; this is enforced in the browser and by the Storage upload policy. Common active-content/executable file extensions are blocked by the browser UI.
 
 Before using attachments, run `supabase/attachments.sql` in the Supabase SQL Editor. This is a separate, safe-to-run migration for existing projects: it creates a private `chat-files` Storage bucket and policies for direct-message participants and group members. (For a brand-new project, the full `schema.sql` also includes these policies.) Existing messages, groups, profile pictures, and voice chat remain in place.
 
