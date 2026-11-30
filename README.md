@@ -71,3 +71,14 @@ In Supabase **Authentication → URL Configuration**:
 - Use a unique password; enable email confirmation or configure it according to your preferences.
 - Row-level security limits direct messages to their participants and group messages to group members. Group creators add the selected members. Profile usernames are visible to signed-in users.
 - Do not commit secrets. The browser config contains only the public anon/publishable key.
+
+
+## Chat file attachments
+
+The current build supports pasting screenshots with **Ctrl+V**, choosing multiple files with the **＋** button, and dropping files onto the message area. Images display an inline preview; other attachments appear as links. Files are limited to 20 MB each. Common active-content/executable file extensions are blocked by the browser UI.
+
+Before using attachments, run `supabase/attachments.sql` in the Supabase SQL Editor. This is a separate, safe-to-run migration for existing projects: it creates a private `chat-files` Storage bucket and policies for direct-message participants and group members. (For a brand-new project, the full `schema.sql` also includes these policies.) Existing messages, groups, profile pictures, and voice chat remain in place.
+
+After running the SQL, upload/commit the updated `index.html`, `public/index.html`, and the new `supabase/attachments.sql` to GitHub. Wait for GitHub Pages to redeploy, then hard-refresh the site (Ctrl+Shift+R).
+
+Attachments are stored in a private bucket and served through temporary signed URLs. Keep your Supabase service-role key out of browser files; only the public publishable/anon key belongs in `config.js`.
