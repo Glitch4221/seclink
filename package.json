@@ -1,0 +1,9 @@
+{
+  "name": "seclink-github-pages",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "description": "Seclink frontend with Supabase hosted auth/database"
+}
